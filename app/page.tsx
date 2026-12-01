@@ -1,5 +1,8 @@
+'use client'
 
 import {
+  Menu,
+  X,
   ArrowRight,
   ArrowUpRight,
   Wallet,
@@ -12,6 +15,8 @@ import {
   Receipt,
   Target,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useSession, signOut } from "next-auth/react";
 
 const features = [
   {
@@ -41,12 +46,43 @@ const features = [
 ];
 
 export default function Home() {
+
+  const { data: session, status } = useSession();
+
+  const isLoggedIn = status === "authenticated";
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node)
+      ) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#F8F7FC] text-[#202033]">
       {/* Navbar */}
+
+
       <header className="sticky top-0 z-50 border-b border-[#E9E5F0] bg-white/90 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-          <a href="#" className="flex items-center gap-2">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+
+          {/* Logo */}
+          <a href="/" className="flex items-center gap-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7047D7] text-white">
               <Wallet size={22} />
             </div>
@@ -55,6 +91,7 @@ export default function Home() {
             </span>
           </a>
 
+          {/* Desktop Navigation */}
           <div className="hidden items-center gap-8 text-sm font-medium text-[#777386] md:flex">
             <a href="#features" className="transition hover:text-[#7047D7]">
               Features
@@ -67,22 +104,126 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="#get-started"
-              className="hidden rounded-xl px-4 py-2.5 text-sm font-semibold text-[#51349E] transition hover:bg-[#F3EFFD] sm:block"
+          {/* Mobile Menu */}
+          <div ref={menuRef} className="relative md:hidden">
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E9E5F0] text-[#51349E] transition hover:bg-purple-50"
             >
-              Log in
-            </a>
-            <a
-              href="#get-started"
-              className="flex items-center gap-2 rounded-xl bg-[#7047D7] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-200 transition hover:bg-[#5D37C0]"
-            >
-              Get Started <ArrowRight size={16} />
-            </a>
+              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+
+            {isMenuOpen && (
+              <div className="absolute right-0 top-14 z-50 w-56 rounded-2xl border border-[#E9E5F0] bg-white p-3 shadow-xl">
+                <div className="flex flex-col gap-1 text-sm font-medium text-[#777386]">
+
+                  <a
+                    href="#features"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="rounded-xl px-4 py-3 transition hover:bg-purple-50 hover:text-[#7047D7]"
+                  >
+                    Features
+                  </a>
+
+                  <a
+                    href="#how-it-works"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="rounded-xl px-4 py-3 transition hover:bg-purple-50 hover:text-[#7047D7]"
+                  >
+                    How it works
+                  </a>
+
+                  <a
+                    href="#about"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="rounded-xl px-4 py-3 transition hover:bg-purple-50 hover:text-[#7047D7]"
+                  >
+                    About
+                  </a>
+
+                  {status === "authenticated" ? (
+                    <>
+                      <a
+                        href="/dashboard"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="rounded-xl px-4 py-3 transition hover:bg-purple-50 hover:text-[#7047D7]"
+                      >
+                        Dashboard
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMenuOpen(false);
+                          signOut({ redirectTo: "/" });
+                        }}
+                        className="rounded-xl px-4 py-3 text-left transition hover:bg-purple-50 hover:text-[#7047D7]"
+                      >
+                        Logout
+                      </button>
+                    </>
+                  ) : status === "unauthenticated" ? (
+                    <a
+                      href="/account/login"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="rounded-xl px-4 py-3 transition hover:bg-purple-50 hover:text-[#7047D7]"
+                    >
+                      Log in
+                    </a>
+                  ) : null}
+
+                </div>
+              </div>
+            )}
           </div>
+
+          {/* Right Side Buttons */}
+          <div className="flex items-center gap-2 sm:gap-3">
+
+            {status === "loading" ? null : status === "authenticated" ? (
+              <>
+                <a
+                  href="/dashboard"
+                  className="flex items-center gap-2 rounded-xl bg-[#7047D7] px-3 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-200 transition hover:bg-[#5D37C0] sm:px-4"
+                >
+                  Dashboard <ArrowRight size={16} />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => signOut({ redirectTo: "/" })}
+                  className="hidden rounded-xl px-4 py-2.5 text-sm font-semibold text-[#51349E] transition hover:bg-[#F3EFFD] sm:block"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <a
+                  href="/account/login"
+                  className="hidden rounded-xl px-4 py-2.5 text-sm font-semibold text-[#51349E] transition hover:bg-[#F3EFFD] sm:block"
+                >
+                  Log in
+                </a>
+
+                <a
+                  href="/account/signup"
+                  className="flex items-center gap-2 rounded-xl bg-[#7047D7] px-3 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-200 transition hover:bg-[#5D37C0] sm:px-4"
+                >
+                  Get Started <ArrowRight size={16} />
+                </a>
+              </>
+            )}
+
+          </div>
+
         </nav>
       </header>
+
+
 
       {/* Hero Section */}
       <section className="relative px-6 pb-20 pt-20 lg:px-8 lg:pb-28 lg:pt-28">
@@ -108,7 +249,7 @@ export default function Home() {
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
-                href="#get-started"
+                href="/account/signup"
                 className="flex items-center gap-2 rounded-xl bg-[#7047D7] px-6 py-3.5 font-semibold text-white shadow-xl shadow-purple-200 transition hover:-translate-y-0.5 hover:bg-[#5D37C0]"
               >
                 Start Managing Money <ArrowRight size={18} />
@@ -334,10 +475,10 @@ export default function Home() {
             Your smarter financial future starts here.
           </p>
           <a
-            href="#"
+            href="/account/signup"
             className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-[#7047D7] transition hover:bg-purple-50"
           >
-            Get Started <ArrowRight size={18} />
+            Create Free Account <ArrowRight size={18} />
           </a>
         </div>
       </section>
