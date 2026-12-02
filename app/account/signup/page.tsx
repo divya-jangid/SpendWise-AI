@@ -64,7 +64,7 @@ export default function SignupPage() {
 
             toast.success(
                 response.data.message || "Account created successfully!"
-            );
+            ); 
 
             reset();
 
