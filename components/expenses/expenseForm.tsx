@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react"; import {
+import { useEffect, useState, type FormEvent } from "react";
+import {
     Dialog,
     DialogContent,
     DialogDescription,
@@ -52,7 +53,6 @@ const initialForm = {
     notes: "",
 };
 
-
 type ExpenseData = {
     _id?: string;
     title?: string;
@@ -71,7 +71,6 @@ type ExpenseFormData = {
     date: string;
     notes: string;
 };
-
 
 export default function ExpenseForm({
     open,
@@ -111,7 +110,6 @@ export default function ExpenseForm({
         }
     }, [open, expense]);
 
-
     const handleChange = (
         field: keyof typeof initialForm,
         value: string
@@ -121,7 +119,6 @@ export default function ExpenseForm({
             [field]: value,
         }));
     };
-
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -170,17 +167,17 @@ export default function ExpenseForm({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="w-[calc(100%-24px)] sm:max-w-[520px] max-h-[90vh] overflow-y-auto rounded-2xl border-[#EAE5F5] p-5 sm:p-7">
+            <DialogContent className="max-h-[90vh] w-[calc(100%-24px)] overflow-y-auto rounded-2xl border border-[#30414C] bg-[#202F3A] p-5 text-[#F1F5F9] shadow-2xl shadow-black/30 sm:max-w-[520px] sm:p-7">
                 <DialogHeader>
-                    <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0EBFF]">
-                        <ReceiptIndianRupee className="h-6 w-6 text-[#7655D9]" />
+                    <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl border border-[#45D6A5]/15 bg-[#45D6A5]/10">
+                        <ReceiptIndianRupee className="h-6 w-6 text-[#45D6A5]" />
                     </div>
 
-                    <DialogTitle className="text-xl font-bold text-[#241B3B]">
+                    <DialogTitle className="text-xl font-bold text-[#F1F5F9]">
                         {isEditMode ? "Edit Expense" : "Add New Expense"}
                     </DialogTitle>
 
-                    <DialogDescription className="text-sm text-[#817A91]">
+                    <DialogDescription className="text-sm text-[#94A3B8]">
                         {isEditMode
                             ? "Update your expense details below."
                             : "Enter your expense details to track your spending."}
@@ -189,21 +186,33 @@ export default function ExpenseForm({
 
                 <form onSubmit={handleSubmit} className="mt-3 space-y-4">
                     <div className="space-y-2">
-                        <Label htmlFor="expense-title">Expense Title</Label>
+                        <Label
+                            htmlFor="expense-title"
+                            className="text-sm font-medium text-[#CBD5E1]"
+                        >
+                            Expense Title
+                        </Label>
+
                         <Input
                             id="expense-title"
                             placeholder="e.g. Grocery shopping"
                             value={formData.title}
                             onChange={(e) => handleChange("title", e.target.value)}
                             maxLength={100}
-                            className="h-11"
+                            className="h-11 rounded-xl border-[#30414C] bg-[#182630] text-[#F1F5F9] shadow-none placeholder:text-[#82919D] focus-visible:border-[#45D6A5] focus-visible:ring-2 focus-visible:ring-[#45D6A5]/15"
                             required
                         />
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
-                            <Label htmlFor="expense-amount">Amount (₹)</Label>
+                            <Label
+                                htmlFor="expense-amount"
+                                className="text-sm font-medium text-[#CBD5E1]"
+                            >
+                                Amount (₹)
+                            </Label>
+
                             <Input
                                 id="expense-amount"
                                 type="number"
@@ -212,23 +221,31 @@ export default function ExpenseForm({
                                 placeholder="Enter amount"
                                 value={formData.amount}
                                 onChange={(e) => handleChange("amount", e.target.value)}
-                                className="h-11"
+                                className="h-11 rounded-xl border-[#30414C] bg-[#182630] text-[#F1F5F9] shadow-none placeholder:text-[#82919D] focus-visible:border-[#45D6A5] focus-visible:ring-2 focus-visible:ring-[#45D6A5]/15"
                                 required
                             />
                         </div>
 
                         <div className="space-y-2">
-                            <Label>Category</Label>
+                            <Label className="text-sm font-medium text-[#CBD5E1]">
+                                Category
+                            </Label>
+
                             <Select
                                 value={formData.category}
                                 onValueChange={(value) => handleChange("category", value)}
                             >
-                                <SelectTrigger className="h-11">
+                                <SelectTrigger className="h-11 rounded-xl border-[#30414C] bg-[#182630] text-[#F1F5F9] shadow-none focus:ring-2 focus:ring-[#45D6A5]/15 data-[state=open]:border-[#45D6A5]">
                                     <SelectValue placeholder="Select category" />
                                 </SelectTrigger>
-                                <SelectContent>
+
+                                <SelectContent className="border-[#30414C] bg-[#202F3A] text-[#F1F5F9]">
                                     {categories.map((category) => (
-                                        <SelectItem key={category} value={category}>
+                                        <SelectItem
+                                            key={category}
+                                            value={category}
+                                            className="focus:bg-[#30414C] focus:text-[#45D6A5]"
+                                        >
                                             {category}
                                         </SelectItem>
                                     ))}
@@ -239,19 +256,27 @@ export default function ExpenseForm({
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
-                            <Label>Payment Method</Label>
+                            <Label className="text-sm font-medium text-[#CBD5E1]">
+                                Payment Method
+                            </Label>
+
                             <Select
                                 value={formData.paymentMethod}
                                 onValueChange={(value) =>
                                     handleChange("paymentMethod", value)
                                 }
                             >
-                                <SelectTrigger className="h-11">
+                                <SelectTrigger className="h-11 rounded-xl border-[#30414C] bg-[#182630] text-[#F1F5F9] shadow-none focus:ring-2 focus:ring-[#45D6A5]/15 data-[state=open]:border-[#45D6A5]">
                                     <SelectValue placeholder="Select payment method" />
                                 </SelectTrigger>
-                                <SelectContent>
+
+                                <SelectContent className="border-[#30414C] bg-[#202F3A] text-[#F1F5F9]">
                                     {paymentMethods.map((method) => (
-                                        <SelectItem key={method} value={method}>
+                                        <SelectItem
+                                            key={method}
+                                            value={method}
+                                            className="focus:bg-[#30414C] focus:text-[#45D6A5]"
+                                        >
                                             {method}
                                         </SelectItem>
                                     ))}
@@ -260,20 +285,32 @@ export default function ExpenseForm({
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="expense-date">Expense Date</Label>
+                            <Label
+                                htmlFor="expense-date"
+                                className="text-sm font-medium text-[#CBD5E1]"
+                            >
+                                Expense Date
+                            </Label>
+
                             <Input
                                 id="expense-date"
                                 type="date"
                                 value={formData.date}
                                 onChange={(e) => handleChange("date", e.target.value)}
-                                className="h-11"
+                                className="h-11 rounded-xl border-[#30414C] bg-[#182630] text-[#F1F5F9] shadow-none focus-visible:border-[#45D6A5] focus-visible:ring-2 focus-visible:ring-[#45D6A5]/15"
                                 required
                             />
                         </div>
                     </div>
 
                     <div className="space-y-2">
-                        <Label htmlFor="expense-notes">Notes (Optional)</Label>
+                        <Label
+                            htmlFor="expense-notes"
+                            className="text-sm font-medium text-[#CBD5E1]"
+                        >
+                            Notes (Optional)
+                        </Label>
+
                         <Textarea
                             id="expense-notes"
                             placeholder="Add some details about this expense..."
@@ -281,23 +318,23 @@ export default function ExpenseForm({
                             onChange={(e) => handleChange("notes", e.target.value)}
                             maxLength={500}
                             rows={3}
-                            className="resize-none"
+                            className="resize-none rounded-xl border-[#30414C] bg-[#182630] text-[#F1F5F9] shadow-none placeholder:text-[#82919D] focus-visible:border-[#45D6A5] focus-visible:ring-2 focus-visible:ring-[#45D6A5]/15"
                         />
                     </div>
 
                     {error && (
-                        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+                        <p className="rounded-xl border border-[#F18D83]/20 bg-[#F18D83]/10 px-3 py-2 text-sm text-[#F18D83]">
                             {error}
                         </p>
                     )}
 
-                    <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+                    <div className="flex flex-col-reverse gap-3 border-t border-[#30414C] pt-4 sm:flex-row sm:justify-end">
                         <Button
                             type="button"
                             variant="outline"
                             disabled={loading}
                             onClick={() => onOpenChange(false)}
-                            className="h-11"
+                            className="h-11 rounded-xl border-[#405360] bg-transparent text-[#CBD5E1] hover:bg-[#30414C] hover:text-[#F1F5F9]"
                         >
                             Cancel
                         </Button>
@@ -305,7 +342,7 @@ export default function ExpenseForm({
                         <Button
                             type="submit"
                             disabled={loading}
-                            className="h-11 bg-[#7655D9] text-white hover:bg-[#6544C5]"
+                            className="h-11 rounded-xl bg-[#45D6A5] font-semibold text-[#101820] shadow-sm shadow-[#45D6A5]/10 transition hover:bg-[#36C394]"
                         >
                             {loading && (
                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

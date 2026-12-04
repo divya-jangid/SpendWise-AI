@@ -18,13 +18,13 @@ async function AuthenticatedDashboard({
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F7FC]">
+    <div className="min-h-screen bg-[#101820]">
       <Sidebar />
 
-      <div className="min-h-screen lg:pl-[260px]">
+      <div className="min-h-screen bg-[#101820] lg:pl-[260px]">
         <Header />
 
-        <main className="p-5 sm:p-8 lg:p-10">
+        <main className="min-h-[calc(100vh-80px)] bg-[#101820] p-5 sm:p-8 lg:p-10">
           {children}
         </main>
       </div>
@@ -40,8 +40,8 @@ export default function DashboardLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F8F7FC] flex items-center justify-center">
-          <div className="text-sm font-medium text-[#7655D9]">
+        <div className="flex min-h-screen items-center justify-center bg-[#101820]">
+          <div className="text-sm font-medium text-[#45D6A5]">
             Loading your dashboard...
           </div>
         </div>

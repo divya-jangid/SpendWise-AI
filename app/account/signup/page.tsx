@@ -11,7 +11,6 @@ import { signIn } from "next-auth/react";
 import type { z } from "zod";
 import { useRouter } from "next/navigation";
 
-
 import api from "@/api/api";
 import { signupSchema } from "@/lib/validations/authvalidation";
 
@@ -33,7 +32,6 @@ import {
 type SignupFormData = z.infer<typeof signupSchema>;
 
 export default function SignupPage() {
-
     const router = useRouter();
 
     const [showPassword, setShowPassword] = useState(false);
@@ -64,7 +62,7 @@ export default function SignupPage() {
 
             toast.success(
                 response.data.message || "Account created successfully!"
-            ); 
+            );
 
             reset();
 
@@ -85,53 +83,53 @@ export default function SignupPage() {
     };
 
     return (
-        <main className="min-h-svh w-full bg-[#f7f5fc] p-3 sm:p-4 lg:h-svh lg:min-h-0 lg:overflow-hidden lg:p-5">
-            <div className="mx-auto grid min-h-[calc(100svh-1.5rem)] w-full max-w-[1400px] overflow-hidden rounded-[22px] bg-white shadow-[0_15px_70px_rgba(44,24,85,0.10)] sm:min-h-[calc(100svh-2rem)] lg:h-[calc(100svh-2.5rem)] lg:min-h-0 lg:grid-cols-[0.92fr_1.08fr] lg:rounded-[28px]">
+        <main className="min-h-svh w-full bg-[#101820] p-3 sm:p-4 lg:h-svh lg:min-h-0 lg:overflow-hidden lg:p-5">
+            <div className="mx-auto grid min-h-[calc(100svh-1.5rem)] w-full max-w-[1400px] overflow-hidden rounded-[22px] border border-[#30414C] bg-[#182630] shadow-2xl shadow-black/30 sm:min-h-[calc(100svh-2rem)] lg:h-[calc(100svh-2.5rem)] lg:min-h-0 lg:grid-cols-[0.92fr_1.08fr] lg:rounded-[28px]">
 
                 {/* LEFT PANEL */}
-                <section className="relative flex min-h-[290px] flex-col justify-between overflow-hidden bg-[#25164d] px-5 py-6 text-white sm:min-h-[320px] sm:px-8 sm:py-8 md:px-10 lg:min-h-0 lg:px-8 lg:py-7 xl:px-12 xl:py-9">
+                <section className="relative flex min-h-[290px] flex-col justify-between overflow-hidden bg-[#182E31] px-5 py-6 text-[#F1F5F9] sm:min-h-[320px] sm:px-8 sm:py-8 md:px-10 lg:min-h-0 lg:px-8 lg:py-7 xl:px-12 xl:py-9">
 
                     {/* Background decoration */}
-                    <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full border border-white/10" />
-                    <div className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full border border-white/10" />
-                    <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-purple-500/10 blur-3xl" />
+                    <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full border border-[#45D6A5]/15" />
+                    <div className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full border border-[#45D6A5]/15" />
+                    <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#45D6A5]/10 blur-3xl" />
 
                     {/* Logo */}
                     <div className="relative z-10 shrink-0">
                         <Link href="/" className="inline-flex items-center gap-2.5">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#45D6A5]/20 bg-[#45D6A5]/10 text-[#45D6A5]">
                                 <Wallet size={21} />
                             </div>
 
                             <span className="text-xl font-bold tracking-tight sm:text-2xl">
-                                SpendWise<span className="text-purple-300"> AI</span>
+                                SpendWise<span className="text-[#45D6A5]"> AI</span>
                             </span>
                         </Link>
                     </div>
 
                     {/* Main content */}
                     <div className="relative z-10 my-7 sm:my-9 lg:my-5">
-                        <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-purple-300/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-purple-200 sm:text-sm">
+                        <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[#45D6A5]/20 bg-[#45D6A5]/[0.07] px-3 py-1.5 text-xs font-medium text-[#45D6A5] sm:text-sm">
                             <Sparkles size={14} className="shrink-0" />
                             <span>Smarter money decisions start here</span>
                         </div>
 
                         <h1 className="max-w-xl text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[1.12] tracking-tight">
                             Take control of
-                            <span className="block text-purple-300">
+                            <span className="block text-[#45D6A5]">
                                 your finances.
                             </span>
                         </h1>
 
-                        <p className="mt-4 max-w-md text-sm leading-6 text-purple-100/75 sm:text-base sm:leading-7">
+                        <p className="mt-4 max-w-md text-sm leading-6 text-[#A9BDB8] sm:text-base sm:leading-7">
                             Understand your spending, track inflation and build better
                             financial habits with your personal AI-powered money companion.
                         </p>
 
                         {/* Feature cards */}
                         <div className="mt-6 grid max-w-md grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:mt-7 sm:gap-4">
-                            <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-3.5 sm:p-4">
-                                <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-purple-400/20 text-purple-200">
+                            <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 sm:p-4">
+                                <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#45D6A5]/10 text-[#45D6A5]">
                                     <ChartNoAxesCombined size={17} />
                                 </div>
 
@@ -139,13 +137,13 @@ export default function SignupPage() {
                                     Smart Analytics
                                 </p>
 
-                                <p className="mt-1 text-xs leading-5 text-purple-100/60">
+                                <p className="mt-1 text-xs leading-5 text-[#A9BDB8]/70">
                                     Know where your money goes
                                 </p>
                             </div>
 
-                            <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-3.5 sm:p-4">
-                                <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-purple-400/20 text-purple-200">
+                            <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 sm:p-4">
+                                <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#82AFFF]/10 text-[#82AFFF]">
                                     <TrendingUp size={17} />
                                 </div>
 
@@ -153,7 +151,7 @@ export default function SignupPage() {
                                     AI Insights
                                 </p>
 
-                                <p className="mt-1 text-xs leading-5 text-purple-100/60">
+                                <p className="mt-1 text-xs leading-5 text-[#A9BDB8]/70">
                                     Discover smarter ways to save
                                 </p>
                             </div>
@@ -161,27 +159,27 @@ export default function SignupPage() {
                     </div>
 
                     {/* Footer */}
-                    <div className="relative z-10 flex shrink-0 items-center gap-2 border-t border-white/10 pt-4 text-xs text-purple-100/60 sm:pt-5 sm:text-sm">
-                        <ShieldCheck size={16} className="shrink-0 text-purple-300" />
+                    <div className="relative z-10 flex shrink-0 items-center gap-2 border-t border-white/10 pt-4 text-xs text-[#A9BDB8]/70 sm:pt-5 sm:text-sm">
+                        <ShieldCheck size={16} className="shrink-0 text-[#45D6A5]" />
                         <span>Your financial data stays private and secure.</span>
                     </div>
                 </section>
 
                 {/* RIGHT PANEL */}
-                <section className="flex min-w-0 items-center justify-center px-5 py-8 sm:px-9 sm:py-10 md:px-14 lg:min-h-0 lg:px-7 lg:py-3 xl:px-12 2xl:px-16">
+                <section className="flex min-w-0 items-center justify-center bg-[#182630] px-5 py-8 sm:px-9 sm:py-10 md:px-14 lg:min-h-0 lg:px-7 lg:py-3 xl:px-12 2xl:px-16">
                     <div className="w-full max-w-[440px]">
 
                         {/* Heading */}
                         <div className="mb-5 sm:mb-6 lg:mb-4">
-                            <p className="mb-1 text-xs font-semibold tracking-[0.12em] text-[#7853c8] sm:text-sm">
+                            <p className="mb-1 text-xs font-semibold tracking-[0.12em] text-[#45D6A5] sm:text-sm">
                                 GET STARTED FOR FREE
                             </p>
 
-                            <h2 className="text-2xl font-bold tracking-tight text-[#21183b] sm:text-3xl">
+                            <h2 className="text-2xl font-bold tracking-tight text-[#F1F5F9] sm:text-3xl">
                                 Create your account
                             </h2>
 
-                            <p className="mt-2 text-sm leading-6 text-gray-500 sm:text-[15px]">
+                            <p className="mt-2 text-sm leading-6 text-[#94A3B8] sm:text-[15px]">
                                 Start your journey towards smarter money management.
                             </p>
                         </div>
@@ -197,13 +195,13 @@ export default function SignupPage() {
                             <div>
                                 <label
                                     htmlFor="signup-name"
-                                    className="mb-1.5 block text-sm font-semibold text-gray-700"
+                                    className="mb-1.5 block text-sm font-semibold text-[#D8E1E8]"
                                 >
                                     Full name
                                 </label>
 
                                 <div className="relative">
-                                    <UserRound className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400" />
+                                    <UserRound className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#718494]" />
 
                                     <input
                                         id="signup-name"
@@ -211,12 +209,12 @@ export default function SignupPage() {
                                         placeholder="Enter your full name"
                                         autoComplete="name"
                                         {...register("name")}
-                                        className="h-11 w-full rounded-xl border border-gray-200 bg-[#fcfbfe] pl-11 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100"
+                                        className="h-11 w-full rounded-xl border border-[#30414C] bg-[#202F3A] pl-11 pr-4 text-sm text-[#F1F5F9] outline-none transition placeholder:text-[#718494] focus:border-[#45D6A5] focus:bg-[#22343F] focus:ring-4 focus:ring-[#45D6A5]/10"
                                     />
                                 </div>
 
                                 {errors.name && (
-                                    <p className="mt-1 text-xs text-red-500">
+                                    <p className="mt-1 text-xs text-red-400">
                                         {errors.name.message}
                                     </p>
                                 )}
@@ -226,13 +224,13 @@ export default function SignupPage() {
                             <div>
                                 <label
                                     htmlFor="signup-email"
-                                    className="mb-1.5 block text-sm font-semibold text-gray-700"
+                                    className="mb-1.5 block text-sm font-semibold text-[#D8E1E8]"
                                 >
                                     Email address
                                 </label>
 
                                 <div className="relative">
-                                    <Mail className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400" />
+                                    <Mail className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#718494]" />
 
                                     <input
                                         id="signup-email"
@@ -240,12 +238,12 @@ export default function SignupPage() {
                                         placeholder="you@example.com"
                                         autoComplete="email"
                                         {...register("email")}
-                                        className="h-11 w-full rounded-xl border border-gray-200 bg-[#fcfbfe] pl-11 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100"
+                                        className="h-11 w-full rounded-xl border border-[#30414C] bg-[#202F3A] pl-11 pr-4 text-sm text-[#F1F5F9] outline-none transition placeholder:text-[#718494] focus:border-[#45D6A5] focus:bg-[#22343F] focus:ring-4 focus:ring-[#45D6A5]/10"
                                     />
                                 </div>
 
                                 {errors.email && (
-                                    <p className="mt-1 text-xs text-red-500">
+                                    <p className="mt-1 text-xs text-red-400">
                                         {errors.email.message}
                                     </p>
                                 )}
@@ -255,13 +253,13 @@ export default function SignupPage() {
                             <div>
                                 <label
                                     htmlFor="signup-password"
-                                    className="mb-1.5 block text-sm font-semibold text-gray-700"
+                                    className="mb-1.5 block text-sm font-semibold text-[#D8E1E8]"
                                 >
                                     Password
                                 </label>
 
                                 <div className="relative">
-                                    <Lock className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400" />
+                                    <Lock className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#718494]" />
 
                                     <input
                                         id="signup-password"
@@ -269,21 +267,21 @@ export default function SignupPage() {
                                         placeholder="Create a password"
                                         autoComplete="new-password"
                                         {...register("password")}
-                                        className="h-11 w-full rounded-xl border border-gray-200 bg-[#fcfbfe] pl-11 pr-12 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100"
+                                        className="h-11 w-full rounded-xl border border-[#30414C] bg-[#202F3A] pl-11 pr-12 text-sm text-[#F1F5F9] outline-none transition placeholder:text-[#718494] focus:border-[#45D6A5] focus:bg-[#22343F] focus:ring-4 focus:ring-[#45D6A5]/10"
                                     />
 
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword((prev) => !prev)}
                                         aria-label={showPassword ? "Hide password" : "Show password"}
-                                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-purple-600"
+                                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#718494] transition hover:text-[#45D6A5]"
                                     >
                                         {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                     </button>
                                 </div>
 
                                 {errors.password && (
-                                    <p className="mt-1 text-xs text-red-500">
+                                    <p className="mt-1 text-xs text-red-400">
                                         {errors.password.message}
                                     </p>
                                 )}
@@ -293,13 +291,13 @@ export default function SignupPage() {
                             <div>
                                 <label
                                     htmlFor="signup-confirm-password"
-                                    className="mb-1.5 block text-sm font-semibold text-gray-700"
+                                    className="mb-1.5 block text-sm font-semibold text-[#D8E1E8]"
                                 >
                                     Confirm password
                                 </label>
 
                                 <div className="relative">
-                                    <Lock className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400" />
+                                    <Lock className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#718494]" />
 
                                     <input
                                         id="signup-confirm-password"
@@ -307,7 +305,7 @@ export default function SignupPage() {
                                         placeholder="Confirm your password"
                                         autoComplete="new-password"
                                         {...register("confirmPassword")}
-                                        className="h-11 w-full rounded-xl border border-gray-200 bg-[#fcfbfe] pl-11 pr-12 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100"
+                                        className="h-11 w-full rounded-xl border border-[#30414C] bg-[#202F3A] pl-11 pr-12 text-sm text-[#F1F5F9] outline-none transition placeholder:text-[#718494] focus:border-[#45D6A5] focus:bg-[#22343F] focus:ring-4 focus:ring-[#45D6A5]/10"
                                     />
 
                                     <button
@@ -316,7 +314,7 @@ export default function SignupPage() {
                                         aria-label={
                                             showConfirmPassword ? "Hide password" : "Show password"
                                         }
-                                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-purple-600"
+                                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#718494] transition hover:text-[#45D6A5]"
                                     >
                                         {showConfirmPassword ? (
                                             <EyeOff size={18} />
@@ -327,7 +325,7 @@ export default function SignupPage() {
                                 </div>
 
                                 {errors.confirmPassword && (
-                                    <p className="mt-1 text-xs text-red-500">
+                                    <p className="mt-1 text-xs text-red-400">
                                         {errors.confirmPassword.message}
                                     </p>
                                 )}
@@ -337,7 +335,7 @@ export default function SignupPage() {
                             <button
                                 onClick={() => signIn("google", { redirectTo: "/dashboard" })}
                                 type="button"
-                                className="flex h-11 w-full items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 transition hover:border-purple-300 hover:bg-purple-50"
+                                className="flex h-11 w-full items-center justify-center gap-3 rounded-xl border border-[#30414C] bg-[#202F3A] text-sm font-semibold text-[#D8E1E8] transition hover:border-[#45D6A5]/40 hover:bg-[#263944]"
                             >
                                 <svg viewBox="0 0 48 48" className="h-5 w-5" aria-hidden="true">
                                     <path
@@ -367,21 +365,21 @@ export default function SignupPage() {
                             <div className="flex items-start gap-2 pt-1">
                                 <Check
                                     size={16}
-                                    className="mt-0.5 shrink-0 text-purple-600"
+                                    className="mt-0.5 shrink-0 text-[#45D6A5]"
                                 />
 
-                                <p className="text-xs leading-5 text-gray-500">
+                                <p className="text-xs leading-5 text-[#94A3B8]">
                                     By creating an account, you agree to our{" "}
                                     <Link
                                         href="/terms"
-                                        className="font-semibold text-purple-600 hover:underline"
+                                        className="font-semibold text-[#45D6A5] hover:underline"
                                     >
                                         Terms
                                     </Link>{" "}
                                     and{" "}
                                     <Link
                                         href="/privacy"
-                                        className="font-semibold text-purple-600 hover:underline"
+                                        className="font-semibold text-[#45D6A5] hover:underline"
                                     >
                                         Privacy Policy
                                     </Link>.
@@ -392,7 +390,7 @@ export default function SignupPage() {
                             <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#6d43c1] text-sm font-semibold text-white shadow-lg shadow-purple-200/70 transition hover:-translate-y-0.5 hover:bg-[#5933a8] hover:shadow-purple-300/70 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
+                                className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#45D6A5] text-sm font-semibold text-[#101820] shadow-lg shadow-[#45D6A5]/10 transition hover:-translate-y-0.5 hover:bg-[#5BE2B5] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
                             >
                                 {isSubmitting ? "Creating Account..." : "Create Account"}
 
@@ -406,18 +404,18 @@ export default function SignupPage() {
                         </form>
 
                         {/* LOGIN LINK */}
-                        <p className="mt-4 text-center text-sm text-gray-500 sm:mt-5">
+                        <p className="mt-4 text-center text-sm text-[#94A3B8] sm:mt-5">
                             Already have an account?{" "}
                             <Link
                                 href="/account/login"
-                                className="font-semibold text-purple-600 transition hover:text-purple-800"
+                                className="font-semibold text-[#45D6A5] transition hover:text-[#5BE2B5]"
                             >
                                 Sign in
                             </Link>
                         </p>
 
                         {/* SECURITY */}
-                        <div className="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400 sm:mt-5">
+                        <div className="mt-4 flex items-center justify-center gap-2 text-xs text-[#718494] sm:mt-5">
                             <ShieldCheck size={15} />
                             <span>Secure signup · Your data is protected</span>
                         </div>
