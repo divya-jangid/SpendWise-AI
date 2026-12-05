@@ -356,11 +356,10 @@ export default function BudgetsPage() {
 
                 <div className="mt-5 h-3 overflow-hidden rounded-full bg-[#101820]">
                     <div
-                        className={`h-full rounded-full transition-all duration-500 ${
-                            overallPercentage > 100
+                        className={`h-full rounded-full transition-all duration-500 ${overallPercentage > 100
                                 ? "bg-[#FB7185]"
                                 : "bg-[#45D6A5]"
-                        }`}
+                            }`}
                         style={{
                             width: `${Math.min(overallPercentage, 100)}%`,
                         }}
@@ -412,13 +411,6 @@ export default function BudgetsPage() {
                                 Start planning your expenses by creating your first category budget.
                             </p>
 
-                            <button
-                                onClick={handleAdd}
-                                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#45D6A5] px-5 py-2.5 text-sm font-semibold text-[#101820] transition hover:bg-[#5BE2B5]"
-                            >
-                                <Plus className="h-4 w-4" />
-                                Create Budget
-                            </button>
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -492,11 +484,10 @@ export default function BudgetsPage() {
 
                                         <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#101820]">
                                             <div
-                                                className={`h-full rounded-full transition-all duration-500 ${
-                                                    isOverBudget
+                                                className={`h-full rounded-full transition-all duration-500 ${isOverBudget
                                                         ? "bg-[#FB7185]"
                                                         : "bg-[#45D6A5]"
-                                                }`}
+                                                    }`}
                                                 style={{
                                                     width: `${Math.min(percentage, 100)}%`,
                                                 }}
