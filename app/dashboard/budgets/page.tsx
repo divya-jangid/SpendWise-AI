@@ -48,7 +48,8 @@ const categories = [
     "Rent",
     "Travel",
     "Other",
-];
+]
+
 
 type Budget = {
     _id: string;
@@ -97,6 +98,7 @@ export default function BudgetsPage() {
     };
 
     // Fetch budgets
+
     const fetchBudgets = useCallback(async () => {
         try {
             setLoading(true);
