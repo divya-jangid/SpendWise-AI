@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import connectDB from '@/lib/db';
 import RecurringExpense from '@/models/recurringExpense';
+import RecurringPayment from '@/models/recurringPayment';
 
 export async function GET() {
     try {
@@ -41,8 +42,9 @@ export async function GET() {
     }
 }
 
-
 export async function POST(request) {
+    let createdRecurringExpense = null;
+
     try {
         const session = await auth();
 
@@ -120,7 +122,18 @@ export async function POST(request) {
             );
         }
 
-        const recurringExpense = await RecurringExpense.create({
+        if (endDate && new Date(nextPaymentDate) > new Date(endDate)) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: 'Next payment date cannot be after end date'
+                },
+                { status: 400 }
+            );
+        }
+
+        // 1. Create recurring schedule
+        createdRecurringExpense = await RecurringExpense.create({
             userId: session.user.id,
             title,
             amount: Number(amount),
@@ -133,17 +146,40 @@ export async function POST(request) {
             endDate: endDate || null
         });
 
+        // 2. Create its first Pending payment
+        const firstPayment = await RecurringPayment.create({
+            userId: session.user.id,
+            recurringExpenseId: createdRecurringExpense._id,
+            dueDate: nextPaymentDate,
+            amount: Number(amount),
+            status: 'Pending'
+        });
+
         return NextResponse.json(
             {
                 success: true,
-                message: 'Recurring expense created successfully',
-                recurringExpense
+                message: 'Recurring expense and first payment created successfully',
+                recurringExpense: createdRecurringExpense,
+                payment: firstPayment
             },
             { status: 201 }
         );
 
     } catch (error) {
         console.error('Create Recurring Expense Error:', error);
+
+        // If first payment creation fails, remove the schedule
+        // so an incomplete recurring record is not left behind.
+        if (createdRecurringExpense) {
+            try {
+                await RecurringExpense.deleteOne({
+                    _id: createdRecurringExpense._id,
+                    userId: session.user.id
+                });
+            } catch (cleanupError) {
+                console.error('Recurring Expense Cleanup Error:', cleanupError);
+            }
+        }
 
         return NextResponse.json(
             {

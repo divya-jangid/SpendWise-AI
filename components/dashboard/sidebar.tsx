@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   ArrowUpRight,
+  Repeat,
 } from "lucide-react";
 
 const navigation = [
@@ -48,6 +49,13 @@ const navigation = [
     href: "/dashboard/settings",
     icon: Settings,
   },
+
+  {
+    name: "Recurring Expenses",
+    href: "/dashboard/recurring-expenses",
+    icon: Repeat,
+  },
+  
 ];
 
 export default function Sidebar() {
@@ -75,9 +83,8 @@ export default function Sidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-[260px] flex-col border-r border-[#2B3B46] bg-[#182630] transition-transform duration-300 ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:translate-x-0`}
+        className={`fixed left-0 top-0 z-50 flex h-screen w-[260px] flex-col border-r border-[#2B3B46] bg-[#182630] transition-transform duration-300 ${isOpen ? "translate-x-0" : "-translate-x-full"
+          } lg:translate-x-0`}
       >
         {/* Logo */}
         <div className="flex h-[82px] shrink-0 items-center justify-between border-b border-[#2B3B46] px-6">
@@ -124,18 +131,17 @@ export default function Sidebar() {
                 item.href === "/dashboard"
                   ? pathname === item.href
                   : pathname === item.href ||
-                    pathname.startsWith(`${item.href}/`);
+                  pathname.startsWith(`${item.href}/`);
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition-all duration-200 ${
-                    isActive
+                  className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition-all duration-200 ${isActive
                       ? "bg-[#263F43] text-[#65E0B5] shadow-sm"
                       : "text-[#9BAAB4] hover:bg-[#22343E] hover:text-[#F1F5F9]"
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <span className="absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-r-full bg-[#45D6A5]" />
@@ -144,11 +150,10 @@ export default function Sidebar() {
                   <Icon
                     size={19}
                     strokeWidth={isActive ? 2.2 : 1.8}
-                    className={`shrink-0 transition-colors ${
-                      isActive
+                    className={`shrink-0 transition-colors ${isActive
                         ? "text-[#45D6A5]"
                         : "text-[#82949F] group-hover:text-[#B9D1D8]"
-                    }`}
+                      }`}
                   />
 
                   <span>{item.name}</span>
