@@ -21,7 +21,7 @@ export async function GET() {
             userId: session.user.id
         })
             .sort({ dueDate: 1 })
-            .populate('recurringExpenseId', 'title category frequency')
+            .populate('recurringExpenseId', 'title category frequency status')
             .lean();
 
         return NextResponse.json({

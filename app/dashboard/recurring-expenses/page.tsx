@@ -59,14 +59,15 @@ type RecurringPayment = {
   paidDate?: string | null;
   expenseId?: string | null;
   recurringExpenseId:
-    | {
-        _id: string;
-        title: string;
-        category: string;
-        frequency: string;
-      }
-    | string
-    | null;
+  | {
+    _id: string;
+    title: string;
+    category: string;
+    frequency: string;
+    status: "Active" | "Paused" | "Cancelled";
+  }
+  | string
+  | null;
 };
 
 type FormData = {
@@ -222,7 +223,7 @@ export default function RecurringExpensesPage() {
     } catch (error: any) {
       toast.error(
         error?.response?.data?.message ||
-          "Unable to load recurring expenses"
+        "Unable to load recurring expenses"
       );
     } finally {
       setLoading(false);
@@ -374,7 +375,7 @@ export default function RecurringExpensesPage() {
     } catch (error: any) {
       toast.error(
         error?.response?.data?.message ||
-          "Unable to save recurring expense"
+        "Unable to save recurring expense"
       );
     } finally {
       setSaving(false);
@@ -395,7 +396,7 @@ export default function RecurringExpensesPage() {
     } catch (error: any) {
       toast.error(
         error?.response?.data?.message ||
-          "Unable to delete recurring expense"
+        "Unable to delete recurring expense"
       );
     } finally {
       setDeleting(false);
@@ -459,7 +460,7 @@ export default function RecurringExpensesPage() {
     } catch (error: any) {
       toast.error(
         error?.response?.data?.message ||
-          "Unable to update payment"
+        "Unable to update payment"
       );
     } finally {
       setSaving(false);
@@ -483,6 +484,34 @@ export default function RecurringExpensesPage() {
     setActualAmount("");
     setPenaltyAmount("0");
   };
+
+  // Get schedule status for a payment
+  
+const getPaymentScheduleStatus = (payment: RecurringPayment) => {
+  const recurringId =
+    typeof payment.recurringExpenseId === "object" &&
+    payment.recurringExpenseId !== null
+      ? payment.recurringExpenseId._id
+      : payment.recurringExpenseId;
+
+  const latestSchedule = recurringExpenses.find(
+    (item) => item._id === recurringId
+  );
+
+  if (latestSchedule?.status) {
+    return latestSchedule.status;
+  }
+
+  if (
+    typeof payment.recurringExpenseId === "object" &&
+    payment.recurringExpenseId !== null
+  ) {
+    return payment.recurringExpenseId.status;
+  }
+
+  return undefined;
+};
+
 
   return (
     <div className="min-h-screen bg-[#101820] px-4 py-7 text-[#F1F5F9] sm:px-6 lg:px-8">
@@ -617,9 +646,8 @@ export default function RecurringExpensesPage() {
                     </div>
 
                     <span
-                      className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                        statusStyle[item.status]
-                      }`}
+                      className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusStyle[item.status]
+                        }`}
                     >
                       {item.status}
                     </span>
@@ -725,6 +753,11 @@ export default function RecurringExpensesPage() {
                   const displayStatus =
                     getPaymentDisplayStatus(payment);
 
+                  const scheduleStatus =
+                    getPaymentScheduleStatus(payment);
+
+                  const isPaused = scheduleStatus === "Paused";
+
                   return (
                     <div
                       key={payment._id}
@@ -732,13 +765,12 @@ export default function RecurringExpensesPage() {
                     >
                       <div className="flex items-center gap-3">
                         <div
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-                            displayStatus === "Overdue"
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${displayStatus === "Overdue"
                               ? "bg-[#F08080]/10 text-[#F08080]"
                               : displayStatus === "Due Today"
                                 ? "bg-[#E5BD78]/10 text-[#E5BD78]"
                                 : "bg-[#82AFFF]/10 text-[#82AFFF]"
-                          }`}
+                            }`}
                         >
                           <CalendarDays size={20} />
                         </div>
@@ -758,13 +790,26 @@ export default function RecurringExpensesPage() {
                           <p className="font-semibold text-[#F1F5F9]">
                             {formatCurrency(payment.amount)}
                           </p>
-                          <span
-                            className={`mt-1 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
-                              statusStyle[displayStatus]
-                            }`}
-                          >
-                            {displayStatus}
-                          </span>
+
+                          <div className="mt-1 flex flex-wrap gap-1.5 sm:justify-end">
+                            <span
+                              className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold ${statusStyle[displayStatus]
+                                }`}
+                            >
+                              {displayStatus}
+                            </span>
+
+                            {(isPaused || scheduleStatus === "Cancelled") && (
+                              <span
+                                className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold ${isPaused
+                                    ? "border-[#E5BD78]/20 bg-[#E5BD78]/10 text-[#E5BD78]"
+                                    : "border-[#94A3B8]/20 bg-[#94A3B8]/10 text-[#94A3B8]"
+                                  }`}
+                              >
+                                {isPaused ? "Schedule Paused" : "Schedule Cancelled"}
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         <button
@@ -853,9 +898,8 @@ export default function RecurringExpensesPage() {
 
                       <td className="px-5 py-4">
                         <span
-                          className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                            statusStyle[payment.status]
-                          }`}
+                          className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusStyle[payment.status]
+                            }`}
                         >
                           {payment.status}
                         </span>
@@ -1182,7 +1226,7 @@ export default function RecurringExpensesPage() {
                   <span className="text-lg font-bold text-[#45D6A5]">
                     {formatCurrency(
                       getPayableAmount(payingPayment) +
-                        (Number(penaltyAmount) || 0)
+                      (Number(penaltyAmount) || 0)
                     )}
                   </span>
                 </div>

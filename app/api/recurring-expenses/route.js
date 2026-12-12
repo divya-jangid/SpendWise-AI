@@ -71,9 +71,11 @@ export async function POST(request) {
             endDate
         } = body;
 
+        // Required fields validation
         if (
-            !title ||
+            !title?.trim() ||
             amount === undefined ||
+            amount === null ||
             !category ||
             !frequency ||
             !startDate ||
@@ -88,6 +90,7 @@ export async function POST(request) {
             );
         }
 
+        // Amount validation
         if (!Number.isFinite(Number(amount)) || Number(amount) < 1) {
             return NextResponse.json(
                 { success: false, message: 'Invalid amount' },
@@ -95,6 +98,57 @@ export async function POST(request) {
             );
         }
 
+        // Category validation
+        const validCategories = [
+            'Food',
+            'Groceries',
+            'Transport',
+            'Shopping',
+            'Bills',
+            'Health',
+            'Education',
+            'Entertainment',
+            'Rent',
+            'Travel',
+            'Other'
+        ];
+
+        if (!validCategories.includes(category)) {
+            return NextResponse.json(
+                { success: false, message: 'Invalid category' },
+                { status: 400 }
+            );
+        }
+
+        // Frequency validation
+        if (!['Weekly', 'Monthly', 'Yearly'].includes(frequency)) {
+            return NextResponse.json(
+                { success: false, message: 'Invalid frequency' },
+                { status: 400 }
+            );
+        }
+
+        // Payment type validation
+        const finalPaymentType = paymentType || 'Manual';
+
+        if (!['Manual', 'Auto-debit'].includes(finalPaymentType)) {
+            return NextResponse.json(
+                { success: false, message: 'Invalid payment type' },
+                { status: 400 }
+            );
+        }
+
+        // Amount type validation
+        const finalAmountType = amountType || 'Fixed';
+
+        if (!['Fixed', 'Variable'].includes(finalAmountType)) {
+            return NextResponse.json(
+                { success: false, message: 'Invalid amount type' },
+                { status: 400 }
+            );
+        }
+
+        // Date validation
         const validDate = (date) =>
             date && !Number.isNaN(new Date(date).getTime());
 
@@ -112,6 +166,18 @@ export async function POST(request) {
             );
         }
 
+        // Next payment cannot be before start date
+        if (new Date(nextPaymentDate) < new Date(startDate)) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: 'Next payment date cannot be before start date'
+                },
+                { status: 400 }
+            );
+        }
+
+        // End date validation
         if (endDate && new Date(endDate) < new Date(startDate)) {
             return NextResponse.json(
                 {
@@ -135,12 +201,12 @@ export async function POST(request) {
         // 1. Create recurring schedule
         createdRecurringExpense = await RecurringExpense.create({
             userId: session.user.id,
-            title,
+            title: title.trim(),
             amount: Number(amount),
             category,
             frequency,
-            paymentType: paymentType || 'Manual',
-            amountType: amountType || 'Fixed',
+            paymentType: finalPaymentType,
+            amountType: finalAmountType,
             startDate,
             nextPaymentDate,
             endDate: endDate || null
@@ -168,8 +234,7 @@ export async function POST(request) {
     } catch (error) {
         console.error('Create Recurring Expense Error:', error);
 
-        // If first payment creation fails, remove the schedule
-        // so an incomplete recurring record is not left behind.
+        // Cleanup if first payment creation fails
         if (createdRecurringExpense) {
             try {
                 await RecurringExpense.deleteOne({
@@ -177,7 +242,10 @@ export async function POST(request) {
                     userId: session.user.id
                 });
             } catch (cleanupError) {
-                console.error('Recurring Expense Cleanup Error:', cleanupError);
+                console.error(
+                    'Recurring Expense Cleanup Error:',
+                    cleanupError
+                );
             }
         }
 
