@@ -84,6 +84,11 @@ export async function GET(request) {
             spending.map((item) => [item._id, item.spentAmount])
         );
 
+        const totalSpent = spending.reduce(
+          (total, item) => total + item.spentAmount,
+       0
+     );
+
         const budgetList = budgets.map((budget) => {
             const spentAmount = spendingMap.get(budget.category) || 0;
 
@@ -94,14 +99,15 @@ export async function GET(request) {
                 percentage: (spentAmount / budget.amount) * 100
             };
         });
-
-        return NextResponse.json({
-            success: true,
-            monthlyBudget: user.monthlyBudget,
-            currency: user.currency,
-            month,
-            budgets: budgetList
-        });
+        
+return NextResponse.json({
+    success: true,
+    monthlyBudget: user.monthlyBudget,
+    totalSpent,
+    currency: user.currency,
+    month,
+    budgets: budgetList
+});
 
     } catch (error) {
         console.error("Get budgets error:", error);

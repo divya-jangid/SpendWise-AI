@@ -78,6 +78,7 @@ export async function GET(request) {
     }
 }
 
+
 // POST: Add a new expense
 export async function POST(request) {
     try {
@@ -101,6 +102,7 @@ export async function POST(request) {
             paymentMethod,
             date,
             notes,
+            isAiScanned
         } = body;
 
         if (
@@ -187,6 +189,7 @@ export async function POST(request) {
             paymentMethod: selectedPaymentMethod,
             date: expenseDate,
             notes: notes?.trim() || "",
+            isAiScanned: isAiScanned === true,
         });
 
         return NextResponse.json(

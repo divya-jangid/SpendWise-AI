@@ -39,6 +39,7 @@ type ExpenseFormData = {
     paymentMethod: string;
     date: string;
     notes: string;
+    isAiScanned?: boolean;
 };
 
 export default function ExpensesPage() {

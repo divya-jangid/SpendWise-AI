@@ -93,6 +93,18 @@ export async function PUT(request, { params }) {
 
         const updateData = {};
 
+
+        if (body.isAiScanned !== undefined) {
+         if (typeof body.isAiScanned !== "boolean") {
+              return NextResponse.json(
+            { success: false, message: "Invalid AI scan status" },
+            { status: 400 }
+        );
+    }
+
+    updateData.isAiScanned = body.isAiScanned;
+}
+
         if (body.title !== undefined) {
             if (typeof body.title !== "string" || !body.title.trim()) {
                 return NextResponse.json(

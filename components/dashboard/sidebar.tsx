@@ -41,7 +41,7 @@ const navigation = [
   },
   {
     name: "AI Insights",
-    href: "/dashboard/insights",
+    href: "/dashboard/ai-insights",
     icon: Sparkles,
   },
   {

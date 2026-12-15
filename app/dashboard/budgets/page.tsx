@@ -48,8 +48,7 @@ const categories = [
     "Rent",
     "Travel",
     "Other",
-]
-
+];
 
 type Budget = {
     _id: string;
@@ -70,6 +69,7 @@ type BudgetFormData = {
 export default function BudgetsPage() {
     const [budgets, setBudgets] = useState<Budget[]>([]);
     const [monthlyBudget, setMonthlyBudget] = useState(0);
+    const [monthlyTotalSpent, setMonthlyTotalSpent] = useState(0);
     const [currency, setCurrency] = useState("INR");
     const [month, setMonth] = useState("");
 
@@ -89,6 +89,7 @@ export default function BudgetsPage() {
         month: "",
     });
 
+    // Format currency
     const formatCurrency = (amount: number) => {
         return new Intl.NumberFormat("en-IN", {
             style: "currency",
@@ -98,7 +99,6 @@ export default function BudgetsPage() {
     };
 
     // Fetch budgets
-
     const fetchBudgets = useCallback(async () => {
         try {
             setLoading(true);
@@ -109,6 +109,7 @@ export default function BudgetsPage() {
 
             setBudgets(response.data.budgets || []);
             setMonthlyBudget(response.data.monthlyBudget || 0);
+            setMonthlyTotalSpent(response.data.totalSpent || 0);
             setCurrency(response.data.currency || "INR");
         } catch (error: any) {
             toast.error(
@@ -120,6 +121,7 @@ export default function BudgetsPage() {
         }
     }, [month]);
 
+    // Set current month
     useEffect(() => {
         const currentMonth = new Date()
             .toLocaleDateString("en-CA", {
@@ -130,6 +132,7 @@ export default function BudgetsPage() {
         setMonth(currentMonth);
     }, []);
 
+    // Fetch data when month changes
     useEffect(() => {
         if (month) {
             fetchBudgets();
@@ -142,17 +145,25 @@ export default function BudgetsPage() {
         0
     );
 
-    const totalSpent = budgets.reduce(
+    const categoryBudgetSpent = budgets.reduce(
         (total, budget) => total + budget.spentAmount,
         0
     );
 
-    const totalRemaining = totalAllocated - totalSpent;
+    const totalRemaining = totalAllocated - categoryBudgetSpent;
 
     const overallPercentage =
         monthlyBudget > 0
-            ? (totalSpent / monthlyBudget) * 100
+            ? (monthlyTotalSpent / monthlyBudget) * 100
             : 0;
+
+    // Overall progress color
+    const overallProgressColor =
+        overallPercentage > 90
+            ? "bg-[#FB7185]"
+            : overallPercentage >= 70
+                ? "bg-[#E5BD78]"
+                : "bg-[#45D6A5]";
 
     // Open add form
     const handleAdd = () => {
@@ -256,6 +267,7 @@ export default function BudgetsPage() {
                 <div>
                     <div className="mb-2 flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-[#45D6A5]" />
+
                         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#45D6A5]">
                             Financial Management
                         </p>
@@ -285,6 +297,7 @@ export default function BudgetsPage() {
                     <h2 className="font-semibold text-[#F1F5F9]">
                         Budget Overview
                     </h2>
+
                     <p className="mt-1 text-xs text-[#94A3B8]">
                         View your budget for a selected month
                     </p>
@@ -321,8 +334,8 @@ export default function BudgetsPage() {
 
                 <SummaryCard
                     title="Total Spent"
-                    amount={formatCurrency(totalSpent)}
-                    subtitle="Spending in budget categories"
+                    amount={formatCurrency(monthlyTotalSpent)}
+                    subtitle="Total expenses for selected month"
                     icon={<TrendingUp className="h-5 w-5" />}
                     iconColor="text-[#E5BD78]"
                     iconBg="bg-[#E5BD78]/10"
@@ -341,27 +354,26 @@ export default function BudgetsPage() {
 
             {/* Overall Progress */}
             <div className="rounded-2xl border border-[#30414C] bg-[#202F3A] p-5 sm:p-6">
+
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 className="font-semibold text-[#F1F5F9]">
                             Overall Budget Usage
                         </h2>
+
                         <p className="mt-1 text-xs text-[#94A3B8]">
                             Total expenses compared to your monthly limit
                         </p>
                     </div>
 
-                    <span className="text-lg font-bold text-[#45D6A5]">
+                    <span className="text-lg font-bold text-[#F1F5F9]">
                         {overallPercentage.toFixed(1)}%
                     </span>
                 </div>
 
                 <div className="mt-5 h-3 overflow-hidden rounded-full bg-[#101820]">
                     <div
-                        className={`h-full rounded-full transition-all duration-500 ${overallPercentage > 100
-                                ? "bg-[#FB7185]"
-                                : "bg-[#45D6A5]"
-                            }`}
+                        className={`h-full rounded-full transition-all duration-500 ${overallProgressColor}`}
                         style={{
                             width: `${Math.min(overallPercentage, 100)}%`,
                         }}
@@ -369,8 +381,13 @@ export default function BudgetsPage() {
                 </div>
 
                 <div className="mt-3 flex justify-between gap-3 text-xs text-[#94A3B8]">
-                    <span>{formatCurrency(totalSpent)} spent</span>
-                    <span>{formatCurrency(monthlyBudget)} limit</span>
+                    <span>
+                        {formatCurrency(monthlyTotalSpent)} spent
+                    </span>
+
+                    <span>
+                        {formatCurrency(monthlyBudget)} limit
+                    </span>
                 </div>
             </div>
 
@@ -412,7 +429,6 @@ export default function BudgetsPage() {
                             <p className="mt-2 max-w-sm text-sm text-[#94A3B8]">
                                 Start planning your expenses by creating your first category budget.
                             </p>
-
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -424,6 +440,13 @@ export default function BudgetsPage() {
                                         : 0;
 
                                 const isOverBudget = percentage > 100;
+
+                                const progressColor =
+                                    percentage > 90
+                                        ? "bg-[#FB7185]"
+                                        : percentage >= 70
+                                            ? "bg-[#E5BD78]"
+                                            : "bg-[#45D6A5]";
 
                                 return (
                                     <div
@@ -486,10 +509,7 @@ export default function BudgetsPage() {
 
                                         <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#101820]">
                                             <div
-                                                className={`h-full rounded-full transition-all duration-500 ${isOverBudget
-                                                        ? "bg-[#FB7185]"
-                                                        : "bg-[#45D6A5]"
-                                                    }`}
+                                                className={`h-full rounded-full transition-all duration-500 ${progressColor}`}
                                                 style={{
                                                     width: `${Math.min(percentage, 100)}%`,
                                                 }}
@@ -501,11 +521,13 @@ export default function BudgetsPage() {
                                                 {percentage.toFixed(1)}% used
                                             </span>
 
-                                            <span className={
-                                                isOverBudget
-                                                    ? "font-semibold text-[#FB7185]"
-                                                    : "font-semibold text-[#45D6A5]"
-                                            }>
+                                            <span
+                                                className={
+                                                    isOverBudget
+                                                        ? "font-semibold text-[#FB7185]"
+                                                        : "font-semibold text-[#45D6A5]"
+                                                }
+                                            >
                                                 {isOverBudget
                                                     ? `${formatCurrency(Math.abs(budget.remainingAmount))} over`
                                                     : `${formatCurrency(budget.remainingAmount)} left`}

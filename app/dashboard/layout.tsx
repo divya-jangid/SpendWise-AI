@@ -22,7 +22,7 @@ async function AuthenticatedDashboard({
       <Sidebar />
 
       <div className="min-h-screen bg-[#101820] lg:pl-[260px]">
-        <Header />
+        <Header initialUserName={session.user.name || "My Account"} />
 
         <main className="min-h-[calc(100vh-80px)] bg-[#101820] p-5 sm:p-8 lg:p-10">
           {children}
