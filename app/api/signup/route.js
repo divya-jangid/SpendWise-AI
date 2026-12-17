@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-
 import connectDB from '../../../lib/db';
-
 import User from '../../../models/user';
 
+import { isDisposable } from 'detect-disposable-email';
+
 export async function POST(request){
+    console.log("SIGNUP API HIT");
+
     try{
         await connectDB();
 
@@ -19,6 +21,22 @@ export async function POST(request){
             );
         }
 
+        const normalizedEmail = email.trim().toLowerCase()
+
+        console.log("Disposable check:", isDisposable(normalizedEmail));
+
+          // Check disposable email
+        if (isDisposable(normalizedEmail)) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: 'Disposable email addresses are not allowed. Please use a valid email address.'
+                },
+                { status: 400 }
+            );
+        }
+
+
             // Validate password
             if(password.length < 6){
                 return NextResponse.json(
@@ -29,7 +47,7 @@ export async function POST(request){
 
           // Check existing user
          const existingUser = await User.findOne({
-            email: email.trim().toLowerCase()
+            email: normalizedEmail
          })
 
           if (existingUser) {
@@ -41,7 +59,7 @@ export async function POST(request){
 
         // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
-       
+
         const newUser = await User.create({
             name: name.trim(),
             email: email.trim().toLowerCase(),
