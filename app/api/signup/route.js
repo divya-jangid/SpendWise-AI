@@ -7,11 +7,11 @@ import { isDisposable } from 'detect-disposable-email';
 
 export async function POST(request){
     console.log("SIGNUP API HIT");
-
-    try{
-        console.log("TEST 1:", isDisposable("test@mailinator.com"));
+ console.log("TEST 1:", isDisposable("test@mailinator.com"));
 console.log("TEST 2:", isDisposable("test@gmail.com"));
 console.log("TEST 3:", isDisposable("jelly@12gmail.com"));
+    try{
+       
         await connectDB();
 
         const {name, email, password } = await request.json();
